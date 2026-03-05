@@ -1,0 +1,372 @@
+<!DOCTYPE html>
+<html lang="lt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Satyros Reikšmė Politiniuose Procesuose</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;700;900&family=Source+Sans+Pro:wght@300;400;600&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Source Sans Pro', sans-serif;
+            background: #0f0f0f;
+            color: #e0e0e0;
+            line-height: 1.6;
+        }
+        
+        .hero {
+            background: linear-gradient(135deg, #1a1a2e 0%, #16213e 100%);
+            padding: 80px 20px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .hero::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.03) 10px,
+                rgba(255,255,255,0.03) 20px
+            );
+            animation: slide 20s linear infinite;
+        }
+        
+        @keyframes slide {
+            0% { transform: translate(0, 0); }
+            100% { transform: translate(50px, 50px); }
+        }
+        
+        h1 {
+            font-family: 'Playfair Display', serif;
+            font-size: 3.5rem;
+            font-weight: 900;
+            color: #fff;
+            margin-bottom: 20px;
+            position: relative;
+            text-transform: uppercase;
+            letter-spacing: 2px;
+        }
+        
+        .subtitle {
+            font-size: 1.3rem;
+            color: #e94560;
+            font-weight: 300;
+            max-width: 600px;
+            margin: 0 auto;
+            position: relative;
+        }
+        
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+        
+        .section {
+            margin-bottom: 80px;
+            position: relative;
+        }
+        
+        .section-header {
+            display: flex;
+            align-items: center;
+            margin-bottom: 30px;
+            border-bottom: 2px solid #e94560;
+            padding-bottom: 15px;
+        }
+        
+        .section-number {
+            font-family: 'Playfair Display', serif;
+            font-size: 4rem;
+            font-weight: 900;
+            color: #e94560;
+            margin-right: 20px;
+            line-height: 1;
+            opacity: 0.8;
+        }
+        
+        .section-title {
+            font-family: 'Playfair Display', serif;
+            font-size: 2rem;
+            color: #fff;
+            font-weight: 700;
+        }
+        
+        .section-content {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+            align-items: start;
+        }
+        
+        .text-content {
+            font-size: 1.1rem;
+            line-height: 1.8;
+            color: #b0b0b0;
+        }
+        
+        .text-content p {
+            margin-bottom: 20px;
+        }
+        
+        .highlight {
+            color: #fff;
+            background: rgba(233, 69, 96, 0.2);
+            padding: 2px 6px;
+            border-radius: 3px;
+        }
+        
+        .image-container {
+            position: relative;
+            border-radius: 10px;
+            overflow: hidden;
+            box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+            transition: transform 0.3s ease;
+        }
+        
+        .image-container:hover {
+            transform: translateY(-5px);
+        }
+        
+        .image-container img {
+            width: 100%;
+            height: auto;
+            display: block;
+            filter: grayscale(100%) contrast(1.1);
+            transition: filter 0.3s ease;
+        }
+        
+        .image-container:hover img {
+            filter: grayscale(0%) contrast(1.1);
+        }
+        
+        .image-caption {
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            right: 0;
+            background: linear-gradient(to top, rgba(0,0,0,0.9), transparent);
+            padding: 20px;
+            font-size: 0.9rem;
+            color: #aaa;
+            font-style: italic;
+        }
+        
+        .quote-box {
+            background: #16213e;
+            border-left: 4px solid #e94560;
+            padding: 30px;
+            margin: 30px 0;
+            font-family: 'Playfair Display', serif;
+            font-size: 1.3rem;
+            color: #fff;
+            font-style: italic;
+            position: relative;
+        }
+        
+        .quote-box::before {
+            content: '"';
+            font-size: 4rem;
+            color: #e94560;
+            position: absolute;
+            top: -10px;
+            left: 10px;
+            opacity: 0.3;
+        }
+        
+        .evolution-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 20px;
+            margin: 30px 0;
+        }
+        
+        .evolution-card {
+            background: #1a1a2e;
+            padding: 20px;
+            border-radius: 8px;
+            text-align: center;
+            border: 1px solid #333;
+            transition: all 0.3s ease;
+        }
+        
+        .evolution-card:hover {
+            border-color: #e94560;
+            transform: translateY(-3px);
+        }
+        
+        .evolution-card h4 {
+            color: #e94560;
+            margin-bottom: 10px;
+            font-family: 'Playfair Display', serif;
+        }
+        
+        .risk-warning {
+            background: linear-gradient(135deg, #2d1b1b 0%, #1a1a2e 100%);
+            border: 1px solid #e94560;
+            border-radius: 10px;
+            padding: 30px;
+            margin-top: 30px;
+        }
+        
+        .risk-warning h3 {
+            color: #e94560;
+            margin-bottom: 15px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        
+        .icon {
+            font-size: 1.5rem;
+        }
+        
+        @media (max-width: 768px) {
+            .section-content {
+                grid-template-columns: 1fr;
+            }
+            h1 { font-size: 2rem; }
+            .section-number { font-size: 3rem; }
+            .evolution-grid { grid-template-columns: 1fr; }
+        }
+        
+        footer {
+            text-align: center;
+            padding: 40px;
+            background: #0a0a0a;
+            color: #666;
+            font-size: 0.9rem;
+            border-top: 1px solid #222;
+        }
+    </style>
+</head>
+<body>
+
+    <header class="hero">
+        <h1>Satyros Reikšmė<br>Politiniuose Procesuose</h1>
+        <p class="subtitle">Politinė satyra nėra tik pramoga; tai – intelektualinis ginklas, naudojantis humorą kaip priemonę skrosti sudėtingas galios struktūras.</p>
+    </header>
+
+    <main class="container">
+
+        <!-- Section 1 -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">01</span>
+                <h2 class="section-title">Galios dekonstrukcija:<br>Satyra kaip veidrodis</h2>
+            </div>
+            <div class="section-content">
+                <div class="text-content">
+                    <p>Satyra veikia kaip <span class="highlight">„karaliaus nuogumo"</span> demaskavimo įrankis. Ji naudoja hiperbolizavimą ir ironiją, kad išryškintų politikų retorikos ir jų realių veiksmų kontrastą.</p>
+                    
+                    <p>Kai politikas kalba apie „skaidrumą", o satyrikas parodo jį stikliniame name, kuriame slepiamos šiukšlės, įvyksta <span class="highlight">galios dekonstrukcija</span> – autoritetas praranda savo sakralumą.</p>
+                    
+                    <div class="quote-box">
+                        Satyra sukuria „pasaulį atvirkščiai", kur hierarchijos apsiverčia. Politikas, tapęs anekdoto objektu, netenka ne tik autoriteto, bet ir baimės faktoriaus.
+                    </div>
+                </div>
+                <div class="image-container">
+                    <img src="https://kimi-web-img.moonshot.cn/img/www.toonsmag.com/dbb00edbaaba7d8103255c07671e5ee7ecb1464d.jpeg" alt="Veidrodis ir atspindys">
+                    <div class="image-caption">Satyra atspindi tikrąją politikų veidą, o ne jų sukurtą įvaizdį</div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 2 -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">02</span>
+                <h2 class="section-title">Psichologinis poveikis:<br>Saugos vožtuvas ar poliarizacija?</h2>
+            </div>
+            <div class="section-content">
+                <div class="image-container">
+                    <img src="https://kimi-web-img.moonshot.cn/img/s3-eu-central-1.amazonaws.com/7a56369b1c8b094d9a55c3133e0083405b64cee1.jpg" alt="Aido kamera">
+                    <div class="image-caption">„Aido kameros" efektas: mes juokiamės tik iš to, ką jau žinome ir mėgstame</div>
+                </div>
+                <div class="text-content">
+                    <p><strong style="color: #4ecca3;">Saugos vožtuvas:</strong> Visuomenėse, kur įtampa aukšta, satyra leidžia saugiai išlieti nepasitenkinimą. Juokas sumažina baimę ir sukuria psichologinę distanciją nuo grėsmingų politikų.</p>
+                    
+                    <p><strong style="color: #e94560;">Poliarizacija:</strong> Šiuolaikinėje <span class="highlight">„aido kameros" (echo chambers)</span> aplinkoje satyra gali sustiprinti esamas nuostatas. Mes juokiamės iš tų, kurių nemėgstame, o tai dar labiau gilina takoskyrą tarp skirtingų politinių stovyklų.</p>
+                    
+                    <p><strong>Kognityvinis disonansas:</strong> Kai satyra pataiko į mūsų pačių pažiūras, ji patvirtina mūsų tapatybę; kai prieštarauja – sukelia diskomfortą, kurį dažnai sprendžiame atmetimu.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Section 3 -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">03</span>
+                <h2 class="section-title">Evoliucija:<br>Nuo karikatūros iki memų karo</h2>
+            </div>
+            <div class="text-content" style="margin-bottom: 30px;">
+                <p>Tradicinė satyra (pvz., žurnalas <em>Šluota</em> ar <em>Charlie Hebdo</em>) reikalavo specifinių meninių įgūdžių. Šiandienos skaitmeninėje erdvėje satyra tapo demokratizuota per memus.</p>
+            </div>
+            
+            <div class="evolution-grid">
+                <div class="evolution-card">
+                    <h4>🎨 Tradicija</h4>
+                    <p>Karikatūristai, redaktoriai, ilgas produkcijos laikas</p>
+                </div>
+                <div class="evolution-card">
+                    <h4>💻 Skaitmeninė era</h4>
+                    <p>Socialiniai tinklai, momentinis platinimas</p>
+                </div>
+                <div class="evolution-card">
+                    <h4>🤖 AI amžius</h4>
+                    <p>Promptai generuoja satyrą per sekundes</p>
+                </div>
+            </div>
+
+            <div class="text-content">
+                <p><span class="highlight">Užklausos (prompts)</span> dirbtiniam intelektui leidžia bet kam sukurti satyrinį turinį per kelias sekundes, todėl reakcijos laikas į politinius įvykius tapo momentinis. Tai sukėlė <strong>„satyros infliaciją"</strong> – kai viskas yra satyrizuojama, niekas nebeatrodo svarbu.</p>
+            </div>
+        </section>
+
+        <!-- Section 4 -->
+        <section class="section">
+            <div class="section-header">
+                <span class="section-number">04</span>
+                <h2 class="section-title">Rizikos ir cenzūra</h2>
+            </div>
+            <div class="section-content">
+                <div class="text-content">
+                    <p>Satyra yra <span class="highlight">demokratijos lakmuso popierėlis</span>. Autoritariniai režimai satyrą mato kaip didžiausią grėsmę, nes juokas yra nekontroliuojamas.</p>
+                    
+                    <p>Kai humoro produktas tampa pavojingesnis už faktines naujienas, prasideda cenzūra, kurią režimai bando pateisinti <span class="highlight">„kovos su dezinformacija"</span> etikete.</p>
+                    
+                    <div class="risk-warning">
+                        <h3><span class="icon">⚠️</span> Autoritarinė strategija</h3>
+                        <p>Valstybiniai humoristai satyrizuoja „leistinus" taikinius, nukreipdami visuomenės dėmesį nuo tikrųjų problemų. Tai vadinama <strong>kooptacija</strong> – valdžia bando užvaldyti patį juoko mechanizmą.</p>
+                    </div>
+                </div>
+                <div class="image-container">
+                    <img src="https://kimi-web-img.moonshot.cn/img/gulfif.org/b115eecf74fc872fdbea5def7cab5ffd7e8cddef.jpg" alt="Cenzūra ir satyra">
+                    <div class="image-caption">Cenzūra dažnai prasideda nuo humoro, kuris pernelyg taikliai pataiko į valdžios nervą</div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <footer>
+        <p>Politinės satyros analizė | Sukurta 2024</p>
+        <p style="margin-top: 10px; font-size: 0.8rem;">Šaltiniai: Cartoon Movement, Gulf International Forum, Britannica</p>
+    </footer>
+
+</body>
+</html>
